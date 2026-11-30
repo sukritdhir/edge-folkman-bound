@@ -21,7 +21,9 @@ Note of 24 November 2026. Since the paper was written, the same method has given
 for a graph on 480 vertices, again an induced subgraph of Q(277,6), passes both verification programs of this
 repository, which gives F_e(3,3;4) <= 480. This improvement is not part of the paper yet. The certificate and
 its description will be published with a revised version of the paper, and work on further improvements
-continues.
+continues. 
+
+Update 2: this method hits a wall at 466. Currently experimenting with other methods. 
 
 ## Check the result yourself
 
