@@ -1,0 +1,14 @@
+file t1_d_times_1.001.txt: scale 100000, 271 v-lines, 8196 e-lines, 36340 t-lines, 0 case lines
+graph: 271 vertices, 8196 edges, degrees 59..64, 36340 triangles; 36340 of them listed (all)
+no K4: every triangle was tested for a common neighbor of its three vertices
+(ii) sum d_e = 10912892925/100000, 3 sum w_T = 10901999103/100000: FAILS
+Traceback (most recent call last):
+  File "/home/claude/work/alone/run/folkman271_supplement/check2.py", line 301, in <module>
+    main(sys.argv)
+    ~~~~^^^^^^^^^^
+  File "/home/claude/work/alone/run/folkman271_supplement/check2.py", line 297, in main
+    return check_file(files[0], shift, bits, threads)
+  File "/home/claude/work/alone/run/folkman271_supplement/check2.py", line 221, in check_file
+    assert ok2
+           ^^^
+AssertionError

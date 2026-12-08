@@ -1,0 +1,11 @@
+$ python3 check2.py gr288/gr288_cert.txt.gz --shift 30
+file gr288_cert.txt.gz: scale 100, 288 v-lines, 9216 e-lines, 43008 t-lines, 0 case lines
+graph: 288 vertices, 9216 edges, degrees 64..64, 43008 triangles; 43008 of them listed (all)
+no K4: every triangle was tested for a common neighbor of its three vertices
+(ii) sum d_e = 12810240/100, 3 sum w_T = 12902400/100: holds
+weights: min 100/100, max 100/100, 0 negative; d: min 1390/100, max 1390/100
+guess: floating-point Cholesky factor of S*A - 30*Id   (1s)
+exact: R = 4^26 (S*A - 30 Id) - Lh Lh^T computed with FLINT integers; largest absolute row sum = 8175819573475 = 2^42.89   (51s)
+(i) lambda_min(S*A) >= 30 - 8175819573475/4^26 >= 29.998 > 0   (order 9216, largest diagonal entry 2780)
+CHECK2 PASSED: the graph has 288 vertices, contains no K4 and arrows (3,3); hence F_e(3,3;4) <= 288.  (53s)
+[54 s]

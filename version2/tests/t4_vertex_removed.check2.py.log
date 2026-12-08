@@ -1,0 +1,14 @@
+file t4_vertex_removed.txt: scale 100000, 270 v-lines, 8137 e-lines, 35957 t-lines, 0 case lines
+graph: 270 vertices, 8137 edges, degrees 58..64, 35957 triangles; 35957 of them listed (all)
+no K4: every triangle was tested for a common neighbor of its three vertices
+(ii) sum d_e = 10824500324/100000, 3 sum w_T = 10786677780/100000: FAILS
+Traceback (most recent call last):
+  File "/home/claude/work/alone/run/folkman271_supplement/check2.py", line 301, in <module>
+    main(sys.argv)
+    ~~~~^^^^^^^^^^
+  File "/home/claude/work/alone/run/folkman271_supplement/check2.py", line 297, in main
+    return check_file(files[0], shift, bits, threads)
+  File "/home/claude/work/alone/run/folkman271_supplement/check2.py", line 221, in check_file
+    assert ok2
+           ^^^
+AssertionError

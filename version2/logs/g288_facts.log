@@ -1,0 +1,20 @@
+$ python3 gr288/g288_facts.py gr288/gr288_cert.txt.gz gr288/gr272_cert.txt.gz gr288/gr271_cert.txt.gz
+ring: x has order 7; K = {+-x^j} is a group of 14 units with -1 in K and without solutions of a + b = c;
+      56 units, the non-units are the 8 elements of 2R
+G288: 288 vertices, regular of degree 64, 9216 edges, 43008 triangles, 14 on every edge, no K4
+fibers and parts: 72 fibers of 4 vertices, 9 parts of 8 fibers; no edge inside a part; every vertex has
+      exactly one neighbor in each fiber of the other parts; two parts span four disjoint K_{8,8};
+      non-adjacent vertices have 0 (same fiber), 16 (same part) or 14 (different parts) common neighbors
+adjacency matrix: (A - 64)(A - 8)A(A + 8) = 0; eigenvalues 64, 8, 0, -8 with multiplicities 1, 108, 63, 116
+U = {[u + 2 lambda w]} and W = {[w + 2 mu u]} for u = (x^2, x^2), w = (x^2, x + x^2): 8 + 8 vertices that
+      span a complete bipartite graph K_{8,8}; U = N(w) in the part of u, W = N(u) in the part of w;
+      z = [(1 + 3x^2, 0)] lies in a third part and has two neighbors in U and two in W
+      every vertex outside the parts of u and w has exactly two neighbors in U and two in W
+      G288 minus 0 vertices: 288 vertices, 9216 edges, 43008 triangles; degrees (degree: number of vertices) {64: 288}
+      G288 minus 16 vertices: 272 vertices, 8256 edges, 36736 triangles; degrees (degree: number of vertices) {60: 224, 64: 48}
+      G288 minus 17 vertices: 271 vertices, 8196 edges, 36340 triangles; degrees (degree: number of vertices) {59: 48, 60: 175, 63: 12, 64: 36}
+gr288/gr288_cert.txt.gz: the graph of the file is G288 minus the 0 vertices named in the paper (288 vertices, 9216 edges, 43008 triangles)
+gr288/gr272_cert.txt.gz: the graph of the file is G288 minus the 16 vertices named in the paper (272 vertices, 8256 edges, 36736 triangles)
+gr288/gr271_cert.txt.gz: the graph of the file is G288 minus the 17 vertices named in the paper (271 vertices, 8196 edges, 36340 triangles)
+ALL FACTS CHECKED
+[5 s]

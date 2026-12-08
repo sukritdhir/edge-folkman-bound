@@ -1,0 +1,19 @@
+host: determinant graph over GR(4,3) = Z_4[x]/(x^3+2x^2+x+3), K = +-<x>; certificate tests/t3_d_times_0.9999.txt
+vertices 271 (of 288), edges 8196, triangles 36340, degrees 59..64
+the certificate lists exactly the edges of the graph induced on its vertices
+the certificate lists exactly the triangles of this graph
+triangles with a common neighbor (K4s): 0
+K4-FREE: yes (brute force)
+(ii) sum D = 10900900613/100000, 3 sum w = 10901999103/100000, ratio 0.999899240: OK
+weights: min 70507/100000, max 128434/100000, negative 0; D: min 1111015/100000, max 1442103/100000
+shift s = 500 (given)   (largest diagonal entry 2884206)
+Cholesky of S*A - 500*I succeeded (2s)
+float bound: ||R||_F^2 = 2.17977e+10, gamma_(n+1) = 9.100e-13, lambda_min(S*A) >= 500 - 1.986e-02 = 499.980
+(i) by float Cholesky + backward error bound: OK
+exact: Lh = round(2^15 L); max row sum of squares = 3096355735774556 = 2^51.46  (must be < 2^53)
+exact: Lh*Lh^T formed (5s)
+exact: 2050 entries of R agree with Python integer arithmetic
+exact: max |R_ij| = 96282613, max abs row sum of R = 111223773636 = 2^36.69, threshold 4^15 * 500 = 536870912000
+exact: lambda_min(S*A) >= 500 - 111223773636/4^15 = 396.415
+(i) by exact integer certificate: OK
+ALL CHECKS PASSED: K4-free on 271 vertices and arrows (3,3)^e, so Fe(3,3;4) <= 271.  (9s)

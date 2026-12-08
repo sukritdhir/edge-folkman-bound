@@ -1,0 +1,14 @@
+file t6_edge_added.txt: scale 100000, 271 v-lines, 8197 e-lines, 36340 t-lines, 0 case lines
+Traceback (most recent call last):
+  File "/home/claude/work/alone/run/folkman271_supplement/check2.py", line 301, in <module>
+    main(sys.argv)
+    ~~~~^^^^^^^^^^
+  File "/home/claude/work/alone/run/folkman271_supplement/check2.py", line 297, in main
+    return check_file(files[0], shift, bits, threads)
+  File "/home/claude/work/alone/run/folkman271_supplement/check2.py", line 215, in check_file
+    eidx, alltri = graph_checks(verts, edges, tris, say)
+                   ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/work/alone/run/folkman271_supplement/check2.py", line 94, in graph_checks
+    assert nk4 == 0, "the graph contains a K4"
+           ^^^^^^^^
+AssertionError: the graph contains a K4

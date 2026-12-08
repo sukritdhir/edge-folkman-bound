@@ -1,0 +1,19 @@
+$ python3 make_tests.py gr288/gr271_cert.txt.gz tests --run
+written 7 files to tests; added edge in t6: {6,7}, common neighbors of the edge {0,4}
+t1_d_times_1.001.txt       verify_gr.py  REJECTED   AssertionError
+t1_d_times_1.001.txt       check2.py     REJECTED   AssertionError
+t2_d_times_0.997.txt       verify_gr.py  REJECTED   Cholesky FAILED (info = 7862): S*A - 1361*I is not numerically positive definite
+t2_d_times_0.997.txt       check2.py     REJECTED   AssertionError: no proof (try a smaller --shift)
+t3_d_times_0.9999.txt      verify_gr.py  ACCEPTED   ALL CHECKS PASSED: K4-free on 271 vertices and arrows (3,3)^e, so Fe(3,3;4) <= 271.  (9s)
+t3_d_times_0.9999.txt      check2.py     ACCEPTED   CHECK2 PASSED: the graph has 271 vertices, contains no K4 and arrows (3,3); hence F_e(3,3;4) <= 271.  (45s)
+t4_vertex_removed.txt      verify_gr.py  REJECTED   AssertionError
+t4_vertex_removed.txt      check2.py     REJECTED   AssertionError
+t5_weight_zero.txt         verify_gr.py  REJECTED   AssertionError
+t5_weight_zero.txt         check2.py     REJECTED   AssertionError
+t6_edge_added.txt          verify_gr.py  REJECTED   AssertionError: the e-lines are not the edges of the induced graph
+t6_edge_added.txt          check2.py     REJECTED   AssertionError: the graph contains a K4
+t7_edge_removed.txt        verify_gr.py  REJECTED   AssertionError: the e-lines are not the edges of the induced graph
+t7_edge_removed.txt        check2.py     REJECTED   AssertionError: ('listed triple is not a triangle of the graph', (0, 4, 37))
+K6 with unit weights and d = 4: positive definiteness certified (expected: certified)
+K5 with unit weights and d = 3: positive definiteness not certified (expected: not certified)
+[61 s]

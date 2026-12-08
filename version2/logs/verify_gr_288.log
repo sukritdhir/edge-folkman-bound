@@ -1,0 +1,21 @@
+$ python3 gr288/verify_gr.py gr288/gr288_cert.txt.gz --shift 30
+host: determinant graph over GR(4,3) = Z_4[x]/(x^3+2x^2+x+3), K = +-<x>; certificate gr288/gr288_cert.txt.gz
+vertices 288 (of 288), edges 9216, triangles 43008, degrees 64..64
+the certificate lists exactly the edges of the graph induced on its vertices
+the certificate lists exactly the triangles of this graph
+triangles with a common neighbor (K4s): 0
+K4-FREE: yes (brute force)
+(ii) sum D = 12810240/100, 3 sum w = 12902400/100, ratio 0.992857143: OK
+weights: min 100/100, max 100/100, negative 0; D: min 1390/100, max 1390/100
+shift s = 30 (given)   (largest diagonal entry 2780)
+Cholesky of S*A - 30*I succeeded (8s)
+float bound: ||R||_F^2 = 2.5344e+07, gamma_(n+1) = 1.023e-12, lambda_min(S*A) >= 30 - 2.596e-05 = 30.000
+(i) by float Cholesky + backward error bound: OK
+exact: Lh = round(2^20 L); max row sum of squares = 3023657075228357 = 2^51.43  (must be < 2^53)
+exact: Lh*Lh^T formed (13s)
+exact: 2050 entries of R agree with Python integer arithmetic
+exact: max |R_ij| = 98844357, max abs row sum of R = 128012378730 = 2^36.90, threshold 4^20 * 30 = 32985348833280
+exact: lambda_min(S*A) >= 30 - 128012378730/4^20 = 29.884
+(i) by exact integer certificate: OK
+ALL CHECKS PASSED: K4-free on 288 vertices and arrows (3,3)^e, so Fe(3,3;4) <= 288.  (20s)
+[20 s]

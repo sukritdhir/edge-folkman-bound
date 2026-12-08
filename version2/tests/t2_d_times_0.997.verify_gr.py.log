@@ -1,0 +1,10 @@
+host: determinant graph over GR(4,3) = Z_4[x]/(x^3+2x^2+x+3), K = +-<x>; certificate tests/t2_d_times_0.997.txt
+vertices 271 (of 288), edges 8196, triangles 36340, degrees 59..64
+the certificate lists exactly the edges of the graph induced on its vertices
+the certificate lists exactly the triangles of this graph
+triangles with a common neighbor (K4s): 0
+K4-FREE: yes (brute force)
+(ii) sum D = 10869284925/100000, 3 sum w = 10901999103/100000, ratio 0.996999250: OK
+weights: min 70507/100000, max 128434/100000, negative 0; D: min 1107793/100000, max 1437921/100000
+shift s = 1361 (given)   (largest diagonal entry 2875842)
+Cholesky FAILED (info = 7862): S*A - 1361*I is not numerically positive definite

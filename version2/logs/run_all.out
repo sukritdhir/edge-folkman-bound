@@ -1,0 +1,12 @@
+g288_facts [5 s]: ALL FACTS CHECKED
+verify_gr_288 [20 s]: ALL CHECKS PASSED: K4-free on 288 vertices and arrows (3,3)^e, so Fe(3,3;4) <= 288.  (20s)
+verify_gr_272 [10 s]: ALL CHECKS PASSED: K4-free on 272 vertices and arrows (3,3)^e, so Fe(3,3;4) <= 272.  (10s)
+verify_gr_271 [8 s]: ALL CHECKS PASSED: K4-free on 271 vertices and arrows (3,3)^e, so Fe(3,3;4) <= 271.  (8s)
+check2_288 [54 s]: CHECK2 PASSED: the graph has 288 vertices, contains no K4 and arrows (3,3); hence F_e(3,3;4) <= 288.  (53s)
+check2_272 [42 s]: CHECK2 PASSED: the graph has 272 vertices, contains no K4 and arrows (3,3); hence F_e(3,3;4) <= 272.  (42s)
+check2_271 [44 s]: CHECK2 PASSED: the graph has 271 vertices, contains no K4 and arrows (3,3); hence F_e(3,3;4) <= 271.  (43s)
+spectrum_g288 [913 s]: RESULT: every eigenvalue of M is a root of p; lambda_min(M) = -9.06417... > -28/3.  (914s)
+make_tests [61 s]: K5 with unit weights and d = 3: positive definiteness not certified (expected: not certified)
+beta0_272 [30 s]: RESULT gr288/gr272_cert.txt.gz: with equal weights, sum d / (3 sum w) >= 1.00497 (rank 64; floating point)
+beta0_271 [29 s]: RESULT gr288/gr271_cert.txt.gz: with equal weights, sum d / (3 sum w) >= 1.00665 (rank 64; floating point)
+run_all.sh: all runs ended normally

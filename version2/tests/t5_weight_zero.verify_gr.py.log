@@ -1,0 +1,15 @@
+host: determinant graph over GR(4,3) = Z_4[x]/(x^3+2x^2+x+3), K = +-<x>; certificate tests/t5_weight_zero.txt
+vertices 271 (of 288), edges 8196, triangles 36340, degrees 59..64
+the certificate lists exactly the edges of the graph induced on its vertices
+the certificate lists exactly the triangles of this graph
+triangles with a common neighbor (K4s): 0
+K4-FREE: yes (brute force)
+(ii) sum D = 10901994965/100000, 3 sum w = 10901701605/100000, ratio 1.000026910: FAILS
+Traceback (most recent call last):
+  File "/home/claude/work/alone/run/folkman271_supplement/gr288/verify_gr.py", line 396, in <module>
+    main()
+    ~~~~^^
+  File "/home/claude/work/alone/run/folkman271_supplement/gr288/verify_gr.py", line 196, in main
+    assert sumD <= 3 * sumW
+           ^^^^^^^^^^^^^^^^
+AssertionError

@@ -1,0 +1,17 @@
+$ python3 gr288/spectrum_g288.py
+G288: 288 vertices, 9216 edges, 43008 triangles, no K4; M has order 9216 and row sums 28
+p has degree 31;  bound for the entries of p(M): B < 2^152
+p has 31 real roots: 10 rational ones (the smallest is -8) and 21 irrational ones, isolated exactly;
+the smallest root of p lies in (-9.0642, -9.0641) and is a root of x^3 + 18x^2 + 96x + 136;  -28/3 = -9.3333...
+the 17 factors of p are irreducible over the rationals (degrees 2, 3: no rational root; degree 6: irreducible mod 3)
+p(M) = 0 modulo 2147483647: True   (129s)
+p(M) = 0 modulo 2147483629: True   (142s)
+p(M) = 0 modulo 2147483587: True   (129s)
+p(M) = 0 modulo 2147483579: True   (129s)
+p(M) = 0 modulo 2147483563: True   (127s)
+p(M) = 0 modulo 2147483549: True   (128s)
+p(M) = 0 modulo 2147483543: True   (126s)
+product of the primes > 2B, so p(M) = 0 over the integers.
+for every irreducible factor f of p, (p/f)(M) != 0: p is the minimal polynomial of M.
+RESULT: every eigenvalue of M is a root of p; lambda_min(M) = -9.06417... > -28/3.  (914s)
+[913 s]

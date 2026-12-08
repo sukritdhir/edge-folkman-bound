@@ -1,0 +1,14 @@
+file t7_edge_removed.txt: scale 100000, 271 v-lines, 8195 e-lines, 36340 t-lines, 0 case lines
+Traceback (most recent call last):
+  File "/home/claude/work/alone/run/folkman271_supplement/check2.py", line 301, in <module>
+    main(sys.argv)
+    ~~~~^^^^^^^^^^
+  File "/home/claude/work/alone/run/folkman271_supplement/check2.py", line 297, in main
+    return check_file(files[0], shift, bits, threads)
+  File "/home/claude/work/alone/run/folkman271_supplement/check2.py", line 215, in check_file
+    eidx, alltri = graph_checks(verts, edges, tris, say)
+                   ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/work/alone/run/folkman271_supplement/check2.py", line 98, in graph_checks
+    assert len(set(key)) == 3 and key in alltri, ("listed triple is not a triangle of the graph", key)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('listed triple is not a triangle of the graph', (0, 4, 37))

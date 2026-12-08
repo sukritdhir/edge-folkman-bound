@@ -1,0 +1,11 @@
+$ python3 check2.py gr288/gr271_cert.txt.gz --shift 1361
+file gr271_cert.txt.gz: scale 100000, 271 v-lines, 8196 e-lines, 36340 t-lines, 0 case lines
+graph: 271 vertices, 8196 edges, degrees 59..64, 36340 triangles; 36340 of them listed (all)
+no K4: every triangle was tested for a common neighbor of its three vertices
+(ii) sum d_e = 10901994965/100000, 3 sum w_T = 10901999103/100000: holds
+weights: min 70507/100000, max 128434/100000, 0 negative; d: min 1111127/100000, max 1442248/100000
+guess: floating-point Cholesky factor of S*A - 1361*Id   (1s)
+exact: R = 4^26 (S*A - 1361 Id) - Lh Lh^T computed with FLINT integers; largest absolute row sum = 226933541217441 = 2^47.69   (41s)
+(i) lambda_min(S*A) >= 1361 - 226933541217441/4^26 >= 1360.949 > 0   (order 8196, largest diagonal entry 2884496)
+CHECK2 PASSED: the graph has 271 vertices, contains no K4 and arrows (3,3); hence F_e(3,3;4) <= 271.  (43s)
+[44 s]

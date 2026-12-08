@@ -1,0 +1,10 @@
+host: determinant graph over GR(4,3) = Z_4[x]/(x^3+2x^2+x+3), K = +-<x>; certificate tests/t6_edge_added.txt
+vertices 271 (of 288), edges 8196, triangles 36340, degrees 59..64
+Traceback (most recent call last):
+  File "/home/claude/work/alone/run/folkman271_supplement/gr288/verify_gr.py", line 396, in <module>
+    main()
+    ~~~~^^
+  File "/home/claude/work/alone/run/folkman271_supplement/gr288/verify_gr.py", line 186, in main
+    assert set(edges) == set(Ecert), "the e-lines are not the edges of the induced graph"
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: the e-lines are not the edges of the induced graph
