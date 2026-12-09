@@ -1,79 +1,78 @@
-# The edge Folkman number F_e(3,3;4) is at most 483
+# The edge Folkman number F_e(3,3;4) is at most 271
 
 This repository contains the paper
 
-> Sukrit Dhir, *The edge Folkman number F_e(3,3;4) is at most 483*, November 2026
+> Sukrit Dhir, *The edge Folkman number F_e(3,3;4) is at most 271*, version 2, December 2026
 
-together with the certificate files, two programs that check them, the output of these programs, and a formal
+together with the certificate files, two programs that verify them, the output of these programs, and a formal
 proof of the main lemma for the proof assistant Lean 4.
 
-The paper and the supplementary files are archived at Zenodo: https://doi.org/10.5281/zenodo.24491467. This
-repository holds the same files, unpacked. The paper is a preprint and has not been peer reviewed.
+The paper and its supplement are archived at Zenodo: https://doi.org/10.5281/zenodo.24985150. The folder
+`version2/` holds the same files, unpacked. The paper is a preprint and has not been peer reviewed.
 
 The edge Folkman number F_e(3,3;4) is the smallest number of vertices of a graph that contains no K_4 and has a
-monochromatic triangle in every colouring of its edges with two colours. The previous upper bound, 786, is due to
-Lange, Radziszowski and Xu (2012). The paper proves the bound 483 with an induced subgraph W of the graph
-Q(277,6), one of Mathon's antipodal distance-regular covers of complete graphs.
-
-## Further progress
-
-Note of 24 November 2026. Since the paper was written, the same method has given a better bound: a certificate
-for a graph on 480 vertices, again an induced subgraph of Q(277,6), passes both verification programs of this
-repository, which gives F_e(3,3;4) <= 480. This improvement is not part of the paper yet. The certificate and
-its description will be published with a revised version of the paper, and work on further improvements
-continues. 
-
-Update 2: this method hits a wall at 466. Currently experimenting with other methods. 
-
-Update 3: With the same method and a new graph, version 2 of the paper proves F_e(3,3;4) <= 271. The paper and its files are in the folder version2/ and at https://doi.org/10.5281/zenodo.24985150.
+monochromatic triangle in every coloring of its edges with two colors. The best known lower bound is 21 (Bikov and
+Nenov, 2020), and the best upper bound in the literature is 786 (Lange, Radziszowski and Xu, 2014). Version 1 of
+the paper proved 483. Version 2 uses the same method, a criterion with a separate weight for each triangle, with a
+new graph on 288 vertices defined over the Galois ring GR(4,3). Deleting 17 of its vertices leaves a graph on 271
+vertices that satisfies the criterion, so F_e(3,3;4) <= 271.
 
 ## Check the result yourself
 
-The shortest check needs Python 3 with NumPy and takes less than a minute:
+The quickest check needs Python 3 with NumPy, SciPy and python-flint, and takes about a minute:
 
 ```
-python3 verify_q2.py certificates/folkman_upper_483_q277s.txt
+cd version2
+python3 check2.py gr288/gr271_cert.txt.gz --shift 1361
 ```
 
-The program builds the graph, checks that it has no K_4, and checks the two hypotheses of Lemma 3 of the paper in
-exact integer arithmetic. It ends with
+The program checks that the graph contains no K_4 and verifies the certificate in exact integer arithmetic. The
+last line of its output begins with
 
 ```
-THEOREM CHECKED: the graph G'' on 483 vertices is K4-free and every 2-colouring of its edges contains a
-monochromatic triangle.  Hence F_e(3,3;4) <= 483.
+CHECK2 PASSED: the graph has 271 vertices, contains no K4 and arrows (3,3); hence F_e(3,3;4) <= 271.
 ```
 
-A second program, written separately, checks the same certificate without using the symmetry of the graph
-(about 2 minutes, needs NumPy and SciPy and 4.3 GB of memory):
+The first verification program does the same check and also builds the graph from its definition over the ring:
 
 ```
-python3 check_independent.py certificates/folkman_upper_483_q277s.txt
+python3 gr288/verify_gr.py gr288/gr271_cert.txt.gz --shift 1361
 ```
 
-`bash run_all.sh` repeats all computations of the paper (47 minutes on our computer with four cores; allow one
-hour and 8 GB of free memory). The folders `logs/`, `tests/`, `graphs/` and `g941/logs/` contain the output of
-exactly this script.
+`bash run_all.sh` in `version2/` repeats all computations of the paper (about 20 minutes on four cores; allow 3 GB
+of free memory). The folders `version2/logs/` and `version2/tests/` contain the output of exactly this script.
 
 ## What is where
 
 | Path | Content |
 |---|---|
-| `folkman-upper-bound.pdf` | the paper |
-| `README.txt` | the full list of files |
-| `certificates/` | the certificate files (the paper prints the SHA-256 checksums of the eight files `folkman_upper_*`) |
-| `verify_q2.py` | the verification program (exact integer arithmetic) |
-| `check_independent.py` | the second verification program |
-| `logs/`, `tests/` | the output of both programs for all certificates and for modified certificates |
-| `graphs/` | the graphs W and Q(97,6) as lists of edges and in the graph6 format |
-| `lean/` | Lemma 3 for Lean 4 with Mathlib, and the output of Lean |
-| `search/`, `g941/` | how the graphs and certificates were found, and earlier certificates (not needed for the proofs) |
+| `version2/folkman271.pdf` | the paper (version 2) |
+| `version2/README.txt` | the full list of files of version 2, the requirements and the format of the certificates |
+| `version2/gr288/` | the certificates for 288, 272 and 271 vertices, the first verification program, and the programs that check the graph and its spectrum |
+| `version2/check2.py` | the second verification program |
+| `version2/logs/`, `version2/tests/` | the output of both programs, also on modified certificates that they must reject |
+| `version2/lean/` | Lemma 3 for Lean 4 with Mathlib, unchanged from version 1 |
+| all other files | version 1 (see below) |
+
+## Version 1
+
+Version 1 (November 2026, https://doi.org/10.5281/zenodo.24491467) proved F_e(3,3;4) <= 483 with an induced
+subgraph of the graph Q(277,6). It also showed that the graph Q(97,6), on 588 vertices, passes the eigenvalue test
+of Dudek and Rödl. Its files are the ones outside `version2/`, unchanged: the paper `folkman-upper-bound.pdf`, the
+list of files `README.txt`, the certificates in `certificates/`, the verification programs `verify_q2.py` and
+`check_independent.py`, the programs and logs of the search in `search/`, and earlier certificates in `g941/`.
+The quickest check of 483 needs Python 3 with NumPy:
+
+```
+python3 verify_q2.py certificates/folkman_upper_483_q277s.txt
+```
 
 ## Use of AI
 
-The results, the programs and the text of the paper were produced by an AI system (Claude, Anthropic) in a
-research session set up and directed by the author. See the statement at the end of the paper.
+The results were found by the AI system Claude (Anthropic) in research sessions that the author set up and
+directed. See the statement at the end of the paper.
 
-## Licence
+## License
 
-The paper and the files of this repository are made available under the Creative Commons Attribution 4.0
-International licence (CC BY 4.0).
+The papers and the files of this repository are made available under the Creative Commons Attribution 4.0
+International license (CC BY 4.0).
