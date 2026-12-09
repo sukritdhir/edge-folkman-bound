@@ -25,6 +25,8 @@ continues.
 
 Update 2: this method hits a wall at 466. Currently experimenting with other methods. 
 
+Update 3: With the same method and a new graph, version 2 of the paper proves F_e(3,3;4) <= 271. The paper and its files are in the folder version2/ and at https://doi.org/10.5281/zenodo.24985150.
+
 ## Check the result yourself
 
 The shortest check needs Python 3 with NumPy and takes less than a minute:
