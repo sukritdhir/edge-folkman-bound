@@ -1,0 +1,53 @@
+# grep of the Lean sources (the three libraries Folkman288/, Folkman272/ and Folkman271/, the root modules
+# Folkman288.lean, Folkman272.lean and Folkman271.lean, and lakefile.toml), run from the root of the Lean project
+# Date (UTC): 2026-12-12 01:28:38
+# Command: grep -rnE 'sorry|admit|axiom|native_decide|implemented_by|extern|unsafe|opaque' Folkman288 Folkman272 Folkman271 Folkman288.lean Folkman272.lean Folkman271.lean lakefile.toml
+# Files searched: 296 .lean files in the three libraries + Folkman288.lean, Folkman272.lean, Folkman271.lean, lakefile.toml
+# Raw output:
+Folkman288/Audit.lean:6:The main theorem and its three equivalent forms depend only on the three standard axioms of Lean and
+Folkman288/Audit.lean:7:Mathlib: `propext`, `Classical.choice` and `Quot.sound`.  In particular they use no `sorryAx`, no
+Folkman288/Audit.lean:8:`Lean.ofReduceBool` (the axiom behind `native_decide`) and no `Lean.trustCompiler`: every computation
+Folkman288/Audit.lean:11:The command below fails the build if any other axiom appears.
+Folkman288/Audit.lean:16:elab "#check_axioms " id:ident : command => do
+Folkman288/Audit.lean:22:      throwError "{n} depends on the axiom {a}"
+Folkman288/Audit.lean:23:  logInfo m!"{n} depends only on the axioms {axs.toList}"
+Folkman288/Audit.lean:25:#check_axioms fe334_le_288
+Folkman288/Audit.lean:26:#check_axioms fe334_le_288_symm
+Folkman288/Audit.lean:27:#check_axioms fe334_le_288_edgeSet
+Folkman288/Audit.lean:28:#check_axioms fe334_le_288_sup
+Folkman288/Audit.lean:30:#print axioms fe334_le_288
+Folkman272/Audit.lean:6:The main theorem and its three equivalent forms depend only on the three standard axioms of Lean and
+Folkman272/Audit.lean:7:Mathlib: `propext`, `Classical.choice` and `Quot.sound`.  In particular they use no `sorryAx`, no
+Folkman272/Audit.lean:8:`Lean.ofReduceBool` (the axiom behind `native_decide`) and no `Lean.trustCompiler`: every computation
+Folkman272/Audit.lean:11:The command below fails the build if any other axiom appears.
+Folkman272/Audit.lean:16:elab "#check_axioms_272 " id:ident : command => do
+Folkman272/Audit.lean:22:      throwError "{n} depends on the axiom {a}"
+Folkman272/Audit.lean:23:  logInfo m!"{n} depends only on the axioms {axs.toList}"
+Folkman272/Audit.lean:25:#check_axioms_272 fe334_le_272
+Folkman272/Audit.lean:26:#check_axioms_272 fe334_le_272_symm
+Folkman272/Audit.lean:27:#check_axioms_272 fe334_le_272_edgeSet
+Folkman272/Audit.lean:28:#check_axioms_272 fe334_le_272_sup
+Folkman272/Audit.lean:30:#print axioms fe334_le_272
+Folkman271/Audit.lean:6:The main theorem and its three equivalent forms depend only on the three standard axioms of Lean and
+Folkman271/Audit.lean:7:Mathlib: `propext`, `Classical.choice` and `Quot.sound`.  In particular they use no `sorryAx`, no
+Folkman271/Audit.lean:8:`Lean.ofReduceBool` (the axiom behind `native_decide`) and no `Lean.trustCompiler`: every computation
+Folkman271/Audit.lean:11:The command below fails the build if any other axiom appears.
+Folkman271/Audit.lean:16:elab "#check_axioms_271 " id:ident : command => do
+Folkman271/Audit.lean:22:      throwError "{n} depends on the axiom {a}"
+Folkman271/Audit.lean:23:  logInfo m!"{n} depends only on the axioms {axs.toList}"
+Folkman271/Audit.lean:25:#check_axioms_271 fe334_le_271
+Folkman271/Audit.lean:26:#check_axioms_271 fe334_le_271_symm
+Folkman271/Audit.lean:27:#check_axioms_271 fe334_le_271_edgeSet
+Folkman271/Audit.lean:28:#check_axioms_271 fe334_le_271_sup
+Folkman271/Audit.lean:30:#print axioms fe334_le_271
+# grep exit code: 0
+# Per-keyword counts:
+#   sorry: 3
+#   admit: 0
+#   axiom: 33
+#   native_decide: 3
+#   implemented_by: 0
+#   extern: 0
+#   unsafe: 0
+#   opaque: 0
+# Summary: every hit is in the three Audit.lean files, in their doc comment (lines 6-11, which name sorryAx and native_decide as things NOT used) or in the audit commands themselves (#check_axioms in Folkman288, #check_axioms_272 in Folkman272, #check_axioms_271 in Folkman271, and #print axioms). No proof file contains any of the keywords. No file sets any option (no set_option at all).

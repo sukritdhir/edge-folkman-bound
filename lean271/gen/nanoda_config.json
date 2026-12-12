@@ -1,0 +1,26 @@
+{
+  "export_file_path": "fe334.ndjson",
+  "use_stdin": false,
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "unpermitted_axiom_hard_error": true,
+  "nat_extension": true,
+  "string_extension": true,
+  "pp_declars": [
+    "fe334_le_288"
+  ],
+  "pp_to_stdout": true,
+  "pp_options": {
+    "all": false,
+    "explicit": false,
+    "universes": false,
+    "notation": true,
+    "proofs": false,
+    "indent": 2,
+    "width": 100
+  },
+  "print_success_message": true
+}

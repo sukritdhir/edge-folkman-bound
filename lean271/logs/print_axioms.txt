@@ -1,0 +1,54 @@
+# Fresh axiom check of the Lean proofs of Fe(3,3;4) <= 288, <= 272 and <= 271
+# Date (UTC): 2026-12-12 01:28:32
+# Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+# Run from the root of the Lean project after 'lake build' (which passed: the three Audit modules print only
+# propext, Classical.choice, Quot.sound for their four theorems each).
+# Command: lake env lean PrintAxioms.lean
+# The file imports the three root modules together (combined-import check): if the libraries could not be
+# imported together, the first line of the output would be an import error.
+# File PrintAxioms.lean (outside the project sources):
+#   import Folkman288
+#   import Folkman272
+#   import Folkman271
+#   
+#   #check @fe334_le_288
+#   #check @fe334_le_272
+#   #check @fe334_le_271
+#   
+#   #print axioms fe334_le_288
+#   #print axioms fe334_le_288_symm
+#   #print axioms fe334_le_288_edgeSet
+#   #print axioms fe334_le_288_sup
+#   #print axioms fe334_le_272
+#   #print axioms fe334_le_272_symm
+#   #print axioms fe334_le_272_edgeSet
+#   #print axioms fe334_le_272_sup
+#   #print axioms fe334_le_271
+#   #print axioms fe334_le_271_symm
+#   #print axioms fe334_le_271_edgeSet
+#   #print axioms fe334_le_271_sup
+# Raw output:
+fe334_le_288 : ∃ G,
+  G.CliqueFree 4 ∧
+    ∀ (c : Sym2 (Fin 288) → Bool),
+      ∃ a b d, G.Adj a b ∧ G.Adj a d ∧ G.Adj b d ∧ c s(a, b) = c s(a, d) ∧ c s(a, b) = c s(b, d)
+fe334_le_272 : ∃ G,
+  G.CliqueFree 4 ∧
+    ∀ (c : Sym2 (Fin 272) → Bool),
+      ∃ a b d, G.Adj a b ∧ G.Adj a d ∧ G.Adj b d ∧ c s(a, b) = c s(a, d) ∧ c s(a, b) = c s(b, d)
+fe334_le_271 : ∃ G,
+  G.CliqueFree 4 ∧
+    ∀ (c : Sym2 (Fin 271) → Bool),
+      ∃ a b d, G.Adj a b ∧ G.Adj a d ∧ G.Adj b d ∧ c s(a, b) = c s(a, d) ∧ c s(a, b) = c s(b, d)
+'fe334_le_288' depends on axioms: [propext, Classical.choice, Quot.sound]
+'fe334_le_288_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'fe334_le_288_edgeSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'fe334_le_288_sup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'fe334_le_272' depends on axioms: [propext, Classical.choice, Quot.sound]
+'fe334_le_272_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'fe334_le_272_edgeSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'fe334_le_272_sup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'fe334_le_271' depends on axioms: [propext, Classical.choice, Quot.sound]
+'fe334_le_271_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'fe334_le_271_edgeSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'fe334_le_271_sup' depends on axioms: [propext, Classical.choice, Quot.sound]
